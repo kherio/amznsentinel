@@ -27,7 +27,14 @@ jobs:
           cache: gradle
 
       - name: Decode keystore
-        run: echo "${{ secrets.RELEASE_KEYSTORE }}" | base64 -d > ${{ github.workspace }}/release.keystore
+        env:
+          RELEASE_KEYSTORE: ${{ secrets.RELEASE_KEYSTORE }}
+        run: |
+          if [ -z "$RELEASE_KEYSTORE" ]; then
+            echo "::error::RELEASE_KEYSTORE secret is missing"
+            exit 1
+          fi
+          echo "$RELEASE_KEYSTORE" | base64 -d > release.keystore
 
       - name: Detect prerelease
         id: version
@@ -51,44 +58,15 @@ jobs:
       - name: Upload artifacts
         uses: actions/upload-artifact@v7
         with:
-          name: amznkiller-v${{ steps.version.outputs.name }}
+          name: amznsentinel-v${{ steps.version.outputs.name }}
           path: |
             app/build/outputs/apk/release/*.apk
             app/build/outputs/apk/debug/*.apk
-
-      - name: Generate release notes
-        id: changelog
-        uses: orhun/git-cliff-action@v4
-        with:
-          config: .github/cliff.toml
-          args: --latest --strip header
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_REPO: ${{ github.repository }}
-
-      - name: Verify release notes
-        env:
-          BODY: ${{ steps.changelog.outputs.content }}
-        run: |
-          if [ -z "${BODY//[[:space:]]/}" ]; then
-            echo "::error::release notes empty, refusing to publish"
-            exit 1
-          fi
 
       - name: Create release
         uses: softprops/action-gh-release@v3
         with:
           prerelease: ${{ steps.version.outputs.prerelease }}
-          body: ${{ steps.changelog.outputs.content }}
-          files: app/build/outputs/apk/release/*.apk
-
-      - name: Mirror to Xposed-Modules-Repo
-        uses: softprops/action-gh-release@v3
-        with:
-          repository: Xposed-Modules-Repo/eu.hxreborn.amznkiller
-          token: ${{ secrets.XPOSED_REPO_PAT }}
-          prerelease: ${{ steps.version.outputs.prerelease }}
-          body: ${{ steps.changelog.outputs.content }}
+          body_path: .github/release-notes.md
           files: app/build/outputs/apk/release/*.apk
           fail_on_unmatched_files: true
-          make_latest: true

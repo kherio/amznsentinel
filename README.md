@@ -26,6 +26,7 @@ AmznSentinel is a fork of [AmznKiller](https://github.com/hxreborn/amznkiller) b
 - **Disable video autoplay**: videos wait for a tap.
 - **Dark mode**: forces a dark theme on Amazon. Experimental, see [Force dark](#force-dark).
 - **Rule updates**: ships with built-in rules and updates them from the AmznKiller list, or from a list URL you set.
+- **App updates**: installs new versions from GitHub releases after checking the checksum and the signing key.
 
 > [!NOTE]
 > The blocking is cosmetic. Amazon still sends its ad requests. Pair it with a DNS blocker such as AdGuard, NextDNS or Pi-hole to stop those too.
@@ -75,13 +76,10 @@ AmznSentinel is a fork of [AmznKiller](https://github.com/hxreborn/amznkiller) b
 
 Needs Android 10 or newer, root and an Xposed framework with libxposed API 101 or newer (LSPosed or Vector).
 
-There are no releases yet. Download the `amznkiller-debug-apk` artifact from the latest [Android CI run](https://github.com/kherio/amznsentinel/actions/workflows/android-ci.yml).
+Download the APK from the [latest release](https://github.com/kherio/amznsentinel/releases/latest).
 
 > [!IMPORTANT]
-> AmznSentinel keeps the AmznKiller package name but is signed with a different key, so uninstall AmznKiller first. Each CI run signs the debug APK with a new key, so uninstall the previous build before installing another one.
-
-> [!WARNING]
-> The in-app updater still checks AmznKiller releases. Do not install updates from the app.
+> AmznSentinel keeps the AmznKiller package name but is signed with a different key, so uninstall AmznKiller first.
 
 Then:
 
