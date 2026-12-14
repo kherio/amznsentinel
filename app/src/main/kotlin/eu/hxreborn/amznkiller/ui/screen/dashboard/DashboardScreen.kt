@@ -73,9 +73,9 @@ import eu.hxreborn.amznkiller.ui.util.shapeForPosition
 import eu.hxreborn.amznkiller.ui.viewmodel.AppViewModel
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
+import me.zhanghai.compose.preference.ListPreference
 import me.zhanghai.compose.preference.Preference
 import me.zhanghai.compose.preference.ProvidePreferenceLocals
-import me.zhanghai.compose.preference.listPreference
 import me.zhanghai.compose.preference.preferenceCategory
 
 @Composable
@@ -236,21 +236,22 @@ private fun DashboardContent(
 
                     item { Spacer(Modifier.height(Tokens.PreferenceItemGap)) }
 
-                    listPreference(
-                        modifier = Modifier.groupedPreference(surface, shapeForPosition(shoppingItemCount, 2)),
-                        key = "price_chart_store",
-                        value = state.priceChartStore,
-                        values = PriceChartStore.entries,
-                        onValueChange = onPriceChartStore,
-                        icon = { Icon(Icons.Outlined.Storefront, contentDescription = null) },
-                        title = { PreferenceTitle(R.string.settings_price_chart_store) },
-                        summary = {
-                            Text(state.priceChartStore.domain ?: stringResource(R.string.settings_price_chart_store_auto))
-                        },
-                        valueToText = {
-                            AnnotatedString(it.domain ?: stringResource(R.string.settings_price_chart_store_auto))
-                        },
-                    )
+                    item(key = "price_chart_store", contentType = "ListPreference") {
+                        ListPreference(
+                            modifier = Modifier.groupedPreference(surface, shapeForPosition(shoppingItemCount, 2)),
+                            value = state.priceChartStore,
+                            values = PriceChartStore.entries,
+                            onValueChange = onPriceChartStore,
+                            icon = { Icon(Icons.Outlined.Storefront, contentDescription = null) },
+                            title = { PreferenceTitle(R.string.settings_price_chart_store) },
+                            summary = {
+                                Text(state.priceChartStore.domain ?: stringResource(R.string.settings_price_chart_store_auto))
+                            },
+                            valueToText = {
+                                AnnotatedString(it.domain ?: stringResource(R.string.settings_price_chart_store_auto))
+                            },
+                        )
+                    }
 
                     item { Spacer(Modifier.height(Tokens.PreferenceItemGap)) }
 
