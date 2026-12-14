@@ -17,6 +17,7 @@ import androidx.compose.material.icons.automirrored.outlined.TrendingUp
 import androidx.compose.material.icons.outlined.Block
 import androidx.compose.material.icons.outlined.DarkMode
 import androidx.compose.material.icons.outlined.SmartToy
+import androidx.compose.material.icons.outlined.Storefront
 import androidx.compose.material.icons.outlined.VideocamOff
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -43,6 +44,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
@@ -53,6 +55,7 @@ import eu.hxreborn.amznkiller.R
 import eu.hxreborn.amznkiller.prefs.ForceDarkMode
 import eu.hxreborn.amznkiller.prefs.PrefSpec
 import eu.hxreborn.amznkiller.prefs.Prefs
+import eu.hxreborn.amznkiller.prefs.PriceChartStore
 import eu.hxreborn.amznkiller.ui.component.ForceDarkModeButtons
 import eu.hxreborn.amznkiller.ui.component.PreferenceTitle
 import eu.hxreborn.amznkiller.ui.component.groupedPreference
@@ -72,6 +75,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
 import me.zhanghai.compose.preference.Preference
 import me.zhanghai.compose.preference.ProvidePreferenceLocals
+import me.zhanghai.compose.preference.listPreference
 import me.zhanghai.compose.preference.preferenceCategory
 
 @Composable
@@ -99,6 +103,7 @@ fun DashboardScreen(
         onGetAmazon = { openPlayStore(context) },
         onSwitch = viewModel::savePref,
         onForceDarkMode = { viewModel.savePref(Prefs.FORCE_DARK_MODE, it.prefValue) },
+        onPriceChartStore = { viewModel.savePref(Prefs.PRICE_CHART_STORE, it.prefValue) },
     )
 }
 
@@ -114,6 +119,7 @@ private fun DashboardContent(
     onGetAmazon: () -> Unit,
     onSwitch: (PrefSpec<Boolean>, Boolean) -> Unit,
     onForceDarkMode: (ForceDarkMode) -> Unit,
+    onPriceChartStore: (PriceChartStore) -> Unit,
 ) {
     val resources = LocalResources.current
     val tagline = rememberSaveable { resources.getStringArray(R.array.taglines).random() }
@@ -205,7 +211,7 @@ private fun DashboardContent(
                         title = { Text(stringResource(R.string.dashboard_shopping)) },
                     )
 
-                    val shoppingItemCount = 4
+                    val shoppingItemCount = 5
                     switchPreference(
                         modifier = Modifier.groupedPreference(surface, shapeForPosition(shoppingItemCount, 0)),
                         key = "price_chart_keepa",
@@ -230,8 +236,26 @@ private fun DashboardContent(
 
                     item { Spacer(Modifier.height(Tokens.PreferenceItemGap)) }
 
-                    switchPreference(
+                    listPreference(
                         modifier = Modifier.groupedPreference(surface, shapeForPosition(shoppingItemCount, 2)),
+                        key = "price_chart_store",
+                        value = state.priceChartStore,
+                        values = PriceChartStore.entries,
+                        onValueChange = onPriceChartStore,
+                        icon = { Icon(Icons.Outlined.Storefront, contentDescription = null) },
+                        title = { PreferenceTitle(R.string.settings_price_chart_store) },
+                        summary = {
+                            Text(state.priceChartStore.domain ?: stringResource(R.string.settings_price_chart_store_auto))
+                        },
+                        valueToText = {
+                            AnnotatedString(it.domain ?: stringResource(R.string.settings_price_chart_store_auto))
+                        },
+                    )
+
+                    item { Spacer(Modifier.height(Tokens.PreferenceItemGap)) }
+
+                    switchPreference(
+                        modifier = Modifier.groupedPreference(surface, shapeForPosition(shoppingItemCount, 3)),
                         key = "hide_rufus",
                         value = state.hideRufus,
                         icon = { Icon(Icons.Outlined.SmartToy, contentDescription = null) },
@@ -243,7 +267,7 @@ private fun DashboardContent(
                     item { Spacer(Modifier.height(Tokens.PreferenceItemGap)) }
 
                     switchPreference(
-                        modifier = Modifier.groupedPreference(surface, shapeForPosition(shoppingItemCount, 3)),
+                        modifier = Modifier.groupedPreference(surface, shapeForPosition(shoppingItemCount, 4)),
                         key = "disable_video_autoplay",
                         value = state.disableVideoAutoplay,
                         icon = { Icon(Icons.Outlined.VideocamOff, contentDescription = null) },
@@ -326,6 +350,7 @@ private fun DashboardContentPreview() {
             onGetAmazon = {},
             onSwitch = { _, _ -> },
             onForceDarkMode = {},
+            onPriceChartStore = {},
         )
     }
 }

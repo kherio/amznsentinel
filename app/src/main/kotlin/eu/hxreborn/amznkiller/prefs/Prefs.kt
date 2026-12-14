@@ -22,6 +22,7 @@ object Prefs {
     val PRICE_CHARTS_ENABLED = boolPref("price_charts_enabled", false)
     val PRICE_CHART_KEEPA = boolPref("price_chart_keepa", false)
     val PRICE_CHART_CAMEL = boolPref("price_chart_camel", false)
+    val PRICE_CHART_STORE = stringPref("price_chart_store", PriceChartStore.AUTO.prefValue)
     val DISABLE_VIDEO_AUTOPLAY = boolPref("disable_video_autoplay", true)
 
     val HIDE_RUFUS = boolPref("hide_rufus", false)
@@ -47,6 +48,7 @@ object Prefs {
             PRICE_CHARTS_ENABLED,
             PRICE_CHART_KEEPA,
             PRICE_CHART_CAMEL,
+            PRICE_CHART_STORE,
             DISABLE_VIDEO_AUTOPLAY,
             AUTO_UPDATE,
             DARK_THEME_CONFIG,

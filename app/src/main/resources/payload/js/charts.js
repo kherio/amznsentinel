@@ -2,30 +2,16 @@
   if (!window.AmznKiller) window.AmznKiller = {};
   if (window.AmznKiller.injectCharts) return;
 
-  var KEEPA_DOMAINS = {
-    'amazon.com': 1, 'amazon.co.uk': 2, 'amazon.de': 3,
-    'amazon.fr': 4, 'amazon.co.jp': 5, 'amazon.ca': 6,
-    'amazon.it': 8, 'amazon.es': 9, 'amazon.in': 10,
-    'amazon.com.mx': 11, 'amazon.com.br': 12, 'amazon.com.au': 13
-  };
-
-  var CAMEL_LOCALES = {
-    'amazon.com': 'us', 'amazon.co.uk': 'uk', 'amazon.de': 'de',
-    'amazon.fr': 'fr', 'amazon.co.jp': 'jp', 'amazon.ca': 'ca',
-    'amazon.it': 'it', 'amazon.es': 'es', 'amazon.com.au': 'au'
-  };
-
   window.AmznKiller.injectCharts = function (args) {
     var asin = args.asin;
-    var domain = args.domain || window.location.hostname.replace(/^www\./, '');
-    var keepaId = args.keepaId || KEEPA_DOMAINS[domain] || 1;
-    var camelLocale = args.camelLocale || CAMEL_LOCALES[domain] || 'us';
+    var keepaId = args.keepaId;
+    var camelLocale = args.camelLocale;
     var dark = !!(args && args.dark);
-    var showKeepa = !!args.keepa;
-    var showCamel = !!args.camel;
+    var showKeepa = !!args.keepa && !!keepaId;
+    var showCamel = !!args.camel && !!camelLocale;
     if (!showKeepa && !showCamel) return null;
-    window.AmznKiller._chartSources = { keepa: showKeepa, camel: showCamel };
-    var key = asin + (showKeepa ? ':keepa' : '') + (showCamel ? ':camel' : '');
+    window.AmznKiller._chartArgs = args;
+    var key = asin + (showKeepa ? ':keepa' + keepaId : '') + (showCamel ? ':camel' + camelLocale : '');
 
     var existing = document.getElementById('amznkiller-charts');
     if (existing) {
@@ -149,8 +135,7 @@
       var re = /\/(?:dp|gp\/product|gp\/aw\/d)\/([A-Z0-9]{10})/i;
       function onNav() {
         var m = window.location.href.match(re);
-        var src = window.AmznKiller._chartSources;
-        if (m) window.AmznKiller.injectCharts({ asin: m[1], dark: dark, domain: domain, keepa: src.keepa, camel: src.camel });
+        if (m) window.AmznKiller.injectCharts(Object.assign({}, window.AmznKiller._chartArgs, { asin: m[1] }));
       }
       var push = history.pushState;
       var replace = history.replaceState;

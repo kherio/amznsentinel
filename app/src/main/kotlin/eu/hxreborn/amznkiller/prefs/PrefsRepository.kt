@@ -29,6 +29,10 @@ class PrefsRepository(
                         forceDarkMode = Prefs.readForceDarkMode(local),
                         priceChartKeepa = Prefs.readPriceChart(local, Prefs.PRICE_CHART_KEEPA),
                         priceChartCamel = Prefs.readPriceChart(local, Prefs.PRICE_CHART_CAMEL),
+                        priceChartStore =
+                            PriceChartStore.fromPrefValue(
+                                Prefs.PRICE_CHART_STORE.read(local),
+                            ),
                         disableVideoAutoplay = Prefs.DISABLE_VIDEO_AUTOPLAY.read(local),
                         hideRufus = Prefs.HIDE_RUFUS.read(local),
                         autoUpdate = Prefs.AUTO_UPDATE.read(local),

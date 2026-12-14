@@ -2,6 +2,7 @@ package eu.hxreborn.amznkiller.ui.state
 
 import androidx.compose.runtime.Immutable
 import eu.hxreborn.amznkiller.prefs.ForceDarkMode
+import eu.hxreborn.amznkiller.prefs.PriceChartStore
 
 sealed interface DashboardUiState {
     data object Loading : DashboardUiState
@@ -17,6 +18,7 @@ sealed interface DashboardUiState {
         val injectionEnabled: Boolean,
         val priceChartKeepa: Boolean,
         val priceChartCamel: Boolean,
+        val priceChartStore: PriceChartStore,
         val disableVideoAutoplay: Boolean,
         val hideRufus: Boolean,
         val forceDarkMode: ForceDarkMode,
