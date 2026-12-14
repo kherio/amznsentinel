@@ -56,7 +56,7 @@ data class Release(
     companion object {
         private const val MAJOR = 10_000
         private const val MINOR = 100
-        private val assetPattern = Regex("""^amznkiller-v.+-release\.apk$""")
+        private val assetPattern = Regex("""^amznsentinel-v.+-release\.apk$""")
 
         fun versionCodeOf(versionName: String): Int {
             val parts =

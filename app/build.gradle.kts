@@ -38,7 +38,7 @@ android {
         buildConfigField(
             "String",
             "RELEASE_SIGNER",
-            "\"32b98dc709a7ee15fae073493a1aeca5d428316cc0d8b8f878eed64ba37f3297\"",
+            "\"ff54d8fe39deecf65909594a8b311c9c5544e229babb508b6b3e489be31608d6\"",
         )
     }
 
@@ -118,7 +118,7 @@ android {
 }
 
 base {
-    archivesName.set("amznkiller-v${project.property("version.name")}")
+    archivesName.set("amznsentinel-v${project.property("version.name")}")
 }
 
 kotlin {

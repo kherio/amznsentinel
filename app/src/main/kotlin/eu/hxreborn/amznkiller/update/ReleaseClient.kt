@@ -49,7 +49,7 @@ sealed interface ReleaseCheck {
 }
 
 object ReleaseClient {
-    private const val REPO = "hxreborn/amznkiller"
+    private const val REPO = "kherio/amznsentinel"
     private const val API = "https://api.github.com/repos/$REPO/releases"
     private const val CONNECT_TIMEOUT_MS = 10_000
     private const val READ_TIMEOUT_MS = 30_000
