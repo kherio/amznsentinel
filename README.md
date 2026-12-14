@@ -17,6 +17,7 @@ AmznSentinel is a fork of [AmznKiller](https://github.com/hxreborn/amznkiller) b
 - **Price chart store** setting: follow the store of the open page, or always chart one store, such as `amazon.es`.
 - No chart is shown for a store a tracker does not cover, instead of the US one.
 - With video autoplay disabled, scrolling or tapping elsewhere no longer lets videos play.
+- Rules are built and published in this repository, and a source that fails to download stops the update.
 
 ## Features
 
@@ -25,7 +26,7 @@ AmznSentinel is a fork of [AmznKiller](https://github.com/hxreborn/amznkiller) b
 - **Hide Rufus AI**: removes Amazon's Rufus assistant.
 - **Disable video autoplay**: videos wait for a tap.
 - **Dark mode**: forces a dark theme on Amazon. Experimental, see [Force dark](#force-dark).
-- **Rule updates**: ships with built-in rules and updates them from the AmznKiller list, or from a list URL you set.
+- **Rule updates**: ships with built-in rules and updates them from this repository's list, or from a list URL you set.
 - **App updates**: installs new versions from GitHub releases after checking the checksum and the signing key.
 
 > [!NOTE]

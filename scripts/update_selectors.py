@@ -340,9 +340,9 @@ def cmd_update() -> int:
         try:
             raw = fetch_list(url)
         except Exception as e:
+            # a partial download would publish a list with rules missing
             print(f"  FAILED: {e}", file=sys.stderr)
-            result.stats.append(stats)
-            continue
+            return 1
 
         stats.checksum = f"sha256:{hashlib.sha256(raw.encode()).hexdigest()[:16]}"
         print(f"  Downloaded {len(raw)} bytes ({stats.checksum})")
