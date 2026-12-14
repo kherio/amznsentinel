@@ -10,7 +10,7 @@ object Prefs {
     val SELECTOR_URL =
         stringPref(
             "selector_url",
-            "https://raw.githubusercontent.com/hxreborn/amznkiller/main/lists/generated/merged.txt",
+            "https://raw.githubusercontent.com/kherio/amznsentinel/main/lists/generated/merged.txt",
         )
     val CACHED_SELECTORS = stringPref("cached_selectors", "")
     val LAST_FETCHED = longPref("last_fetched", 0L)
