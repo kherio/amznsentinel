@@ -16,6 +16,9 @@ import androidx.compose.material.icons.automirrored.outlined.ShowChart
 import androidx.compose.material.icons.automirrored.outlined.TrendingUp
 import androidx.compose.material.icons.outlined.Block
 import androidx.compose.material.icons.outlined.DarkMode
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.NewReleases
+import androidx.compose.material.icons.outlined.RestartAlt
 import androidx.compose.material.icons.outlined.SmartToy
 import androidx.compose.material.icons.outlined.Storefront
 import androidx.compose.material.icons.outlined.VideocamOff
@@ -43,6 +46,7 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
@@ -77,6 +81,8 @@ import me.zhanghai.compose.preference.ListPreference
 import me.zhanghai.compose.preference.Preference
 import me.zhanghai.compose.preference.ProvidePreferenceLocals
 import me.zhanghai.compose.preference.preferenceCategory
+
+private const val FORK_CHANGES_URL = "https://github.com/kherio/amznsentinel#changes-from-amznkiller"
 
 @Composable
 fun DashboardScreen(
@@ -291,6 +297,44 @@ private fun DashboardContent(
                             )
                             ForceDarkModeButtons(selected = state.forceDarkMode, onSelect = onForceDarkMode)
                         }
+                    }
+
+                    preferenceCategory(
+                        key = "category_info",
+                        title = { Text(stringResource(R.string.info_category)) },
+                    )
+
+                    item(key = "info_cosmetic") {
+                        Preference(
+                            modifier = Modifier.groupedPreference(surface, shapeForPosition(3, 0)),
+                            icon = { Icon(Icons.Outlined.Info, contentDescription = null) },
+                            title = { PreferenceTitle(R.string.info_cosmetic_title) },
+                            summary = { Text(stringResource(R.string.info_cosmetic_summary)) },
+                        )
+                    }
+
+                    item { Spacer(Modifier.height(Tokens.PreferenceItemGap)) }
+
+                    item(key = "info_restart") {
+                        Preference(
+                            modifier = Modifier.groupedPreference(surface, shapeForPosition(3, 1)),
+                            icon = { Icon(Icons.Outlined.RestartAlt, contentDescription = null) },
+                            title = { PreferenceTitle(R.string.info_restart_title) },
+                            summary = { Text(stringResource(R.string.info_restart_summary)) },
+                        )
+                    }
+
+                    item { Spacer(Modifier.height(Tokens.PreferenceItemGap)) }
+
+                    item(key = "info_new") {
+                        val uriHandler = LocalUriHandler.current
+                        Preference(
+                            modifier = Modifier.groupedPreference(surface, shapeForPosition(3, 2)),
+                            icon = { Icon(Icons.Outlined.NewReleases, contentDescription = null) },
+                            title = { PreferenceTitle(R.string.info_new_title) },
+                            summary = { Text(stringResource(R.string.info_new_summary)) },
+                            onClick = { uriHandler.openUri(FORK_CHANGES_URL) },
+                        )
                     }
                 }
             }

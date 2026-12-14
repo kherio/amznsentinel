@@ -10,14 +10,23 @@ An Xposed module that hides ads and sponsored products in the Amazon Shopping ap
 
 AmznSentinel is a fork of [AmznKiller](https://github.com/hxreborn/amznkiller) by [hxreborn](https://github.com/hxreborn).
 
+## Good to know
+
+- **Ads are hidden, not blocked.** Amazon still requests them. A DNS blocker stops the requests.
+- **Uninstall AmznKiller first.** Both use the same package name with different signing keys.
+- **Force stop Amazon Shopping** after enabling the module or changing Hide Rufus AI or Dark mode.
+- The app's home screen and About screen list the same notes and improvements.
+
 ## Changes from AmznKiller
 
-- A failed rule update keeps the rules you already have.
-- The hook never runs with an empty rule list.
-- **Price chart store** setting: follow the store of the open page, or always chart one store, such as `amazon.es`.
-- No chart is shown for a store a tracker does not cover, instead of the US one.
-- With video autoplay disabled, scrolling or tapping elsewhere no longer lets videos play.
-- Rules are built and published in this repository, and a source that fails to download stops the update.
+| Area | What changes | Since |
+|---|---|---|
+| Price charts | New **Price chart store** setting: follow the open page, or always chart one store, such as `amazon.es` | 2.7.0 |
+| Price charts | No chart for a store a tracker does not cover, instead of the US one | 2.7.0 |
+| Rules | A failed update keeps the rules you already have, and the hook never runs with an empty list | 2.7.0 |
+| Video autoplay | Scrolling or tapping elsewhere no longer lets videos play | 2.7.0 |
+| Rules | The list is built in this repository, and a source that fails to download stops the update | 2.7.1 |
+| App | Notes and improvements shown on the home and About screens | 2.7.1 |
 
 ## Features
 
@@ -28,9 +37,6 @@ AmznSentinel is a fork of [AmznKiller](https://github.com/hxreborn/amznkiller) b
 - **Dark mode**: forces a dark theme on Amazon. Experimental, see [Force dark](#force-dark).
 - **Rule updates**: ships with built-in rules and updates them from this repository's list, or from a list URL you set.
 - **App updates**: installs new versions from GitHub releases after checking the checksum and the signing key.
-
-> [!NOTE]
-> The blocking is cosmetic. Amazon still sends its ad requests. Pair it with a DNS blocker such as AdGuard, NextDNS or Pi-hole to stop those too.
 
 ## Before and after
 
@@ -78,9 +84,6 @@ AmznSentinel is a fork of [AmznKiller](https://github.com/hxreborn/amznkiller) b
 Needs Android 10 or newer, root and an Xposed framework with libxposed API 101 or newer (LSPosed or Vector).
 
 Download the APK from the [latest release](https://github.com/kherio/amznsentinel/releases/latest).
-
-> [!IMPORTANT]
-> AmznSentinel keeps the AmznKiller package name but is signed with a different key, so uninstall AmznKiller first.
 
 Then:
 
