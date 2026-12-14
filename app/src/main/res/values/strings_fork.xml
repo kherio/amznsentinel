@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="info_category">Good to know</string>
+    <string name="info_cosmetic_title">Ads are hidden, not blocked</string>
+    <string name="info_cosmetic_summary">Amazon still requests them. A DNS blocker stops the requests</string>
+    <string name="info_restart_title">When changes apply</string>
+    <string name="info_restart_summary">Rufus and dark mode need a force stop of Amazon. Other settings apply on the next page load</string>
+    <string name="info_new_title">What AmznSentinel improves</string>
+    <string name="info_new_summary">Price chart store, safer rule updates and stricter autoplay blocking. Tap to read more</string>
+
+    <string name="fork_category">Improvements over AmznKiller</string>
+    <string name="fork_store_title">Price chart store</string>
+    <string name="fork_store_summary">Follow the open page or always chart one store. No more US charts for other stores</string>
+    <string name="fork_rules_title">Safer rule updates</string>
+    <string name="fork_rules_summary">A failed update keeps your rules. The list is built in this repository</string>
+    <string name="fork_autoplay_title">Stricter autoplay blocking</string>
+    <string name="fork_autoplay_summary">Scrolling or tapping elsewhere no longer starts videos</string>
+    <string name="fork_upstream_title">Based on AmznKiller</string>
+    <string name="fork_upstream_summary">Original module by hxreborn, GPL-3.0</string>
+</resources>

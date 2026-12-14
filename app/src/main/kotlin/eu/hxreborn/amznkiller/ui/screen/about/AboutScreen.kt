@@ -47,12 +47,16 @@ import androidx.compose.material.icons.outlined.Balance
 import androidx.compose.material.icons.outlined.Coffee
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.Extension
+import androidx.compose.material.icons.outlined.Favorite
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Lightbulb
 import androidx.compose.material.icons.outlined.NewReleases
 import androidx.compose.material.icons.outlined.Sell
 import androidx.compose.material.icons.outlined.StarOutline
+import androidx.compose.material.icons.outlined.Storefront
+import androidx.compose.material.icons.outlined.Sync
 import androidx.compose.material.icons.outlined.Troubleshoot
+import androidx.compose.material.icons.outlined.VideocamOff
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.Button
@@ -143,6 +147,7 @@ import kotlin.random.Random
 
 private const val REPO = "kherio/amznsentinel"
 private const val REPO_URL = "https://github.com/$REPO"
+private const val UPSTREAM_URL = "https://github.com/hxreborn/amznkiller"
 private const val KOFI_URL = "https://ko-fi.com/hxreborn"
 private const val LICENSE = "GPL-3.0"
 internal val ChevronSlot = 40.dp
@@ -301,8 +306,39 @@ fun AboutScreen(
                 }
             }
             Spacer(Modifier.height(SectionGap))
+            ForkGroup(actions.onOpenUrl)
+            Spacer(Modifier.height(SectionGap))
             DeviceGroup(framework)
             ContributorsGroup(contributors, actions.onOpenUrl)
+        }
+    }
+}
+
+@Composable
+private fun ForkGroup(onOpenUrl: (String) -> Unit) {
+    val changes =
+        listOf(
+            Triple(Icons.Outlined.Storefront, R.string.fork_store_title, R.string.fork_store_summary),
+            Triple(Icons.Outlined.Sync, R.string.fork_rules_title, R.string.fork_rules_summary),
+            Triple(Icons.Outlined.VideocamOff, R.string.fork_autoplay_title, R.string.fork_autoplay_summary),
+        )
+    Group(stringResource(R.string.fork_category), changes.size + 1) { index, shape ->
+        val change = changes.getOrNull(index)
+        if (change != null) {
+            val (icon, title, summary) = change
+            Tile(shape = shape) {
+                TileLeading(icon)
+                TileText(stringResource(title), stringResource(summary))
+            }
+        } else {
+            LinkTile(
+                shape,
+                Icons.Outlined.Favorite,
+                stringResource(R.string.fork_upstream_title),
+                stringResource(R.string.fork_upstream_summary),
+                { onOpenUrl(UPSTREAM_URL) },
+                external = true,
+            )
         }
     }
 }

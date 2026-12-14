@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">AmznSentinel</string>
     <string name="app_bar_title">AmznSentinel</string>
-    <string name="app_desc">Hide ads and sponsored products in Amazon Shopping</string>
+    <string name="app_desc">Hides ads and sponsored products in Amazon Shopping and adds price history</string>
 
     <string name="target_title">Amazon Shopping</string>
 
