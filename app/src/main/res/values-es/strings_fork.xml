@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="info_category">Conviene saber</string>
+    <string name="info_cosmetic_title">Los anuncios se ocultan, no se bloquean</string>
+    <string name="info_cosmetic_summary">Amazon los sigue pidiendo. Un bloqueador DNS corta esas peticiones</string>
+    <string name="info_restart_title">Cuándo se aplican los cambios</string>
+    <string name="info_restart_summary">Rufus y el modo oscuro requieren forzar la detención de Amazon. El resto se aplica al cargar la siguiente página</string>
+    <string name="info_new_title">Qué mejora AmznSentinel</string>
+    <string name="info_new_summary">Reglas al día, reglas propias, enlaces limpios, sin parpadeo de anuncios, en español y más. Toca para leer más</string>
+    <string name="fork_category">Mejoras sobre AmznKiller</string>
+    <string name="fork_store_title">Tienda de la gráfica</string>
+    <string name="fork_store_summary">Sigue la página abierta o usa siempre una tienda. Se acabaron las gráficas de EE. UU. en otras tiendas</string>
+    <string name="fork_rules_title">Actualizaciones más seguras</string>
+    <string name="fork_rules_summary">Si una actualización falla conservas tus reglas. La lista se genera en este repositorio</string>
+    <string name="fork_autoplay_title">Bloqueo de reproducción más estricto</string>
+    <string name="fork_autoplay_summary">Desplazarse o tocar en otro sitio ya no arranca los vídeos</string>
+    <string name="fork_daily_title">Las reglas se actualizan solas</string>
+    <string name="fork_daily_summary">Se comprueban una vez al día en segundo plano</string>
+    <string name="fork_noflash_title">Sin parpadeo de anuncios</string>
+    <string name="fork_noflash_summary">Las reglas se aplican antes de pintar la página, en las WebView que lo admiten</string>
+    <string name="fork_tools_title">Modo resaltar y reglas propias</string>
+    <string name="fork_tools_summary">Comprueba qué se oculta y añade selectores desde la app</string>
+    <string name="fork_links_title">Enlaces limpios al compartir</string>
+    <string name="fork_links_summary">Los enlaces de producto compartidos o copiados van sin rastreo</string>
+    <string name="fork_upstream_title">Basado en AmznKiller</string>
+    <string name="fork_upstream_summary">Módulo original de hxreborn, GPL-3.0</string>
+</resources>

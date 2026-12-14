@@ -15,8 +15,12 @@ composePreferences = "2.2.0"
 materialMotionComposeCore = "2.0.1"
 aboutlibraries = "15.3.0"
 ktlint-cli = "1.8.0"
+webkit = "1.14.0"
+junit = "4.13.2"
 
 [libraries]
+webkit = { group = "androidx.webkit", name = "webkit", version.ref = "webkit" }
+junit = { group = "junit", name = "junit", version.ref = "junit" }
 libxposed-api = { group = "io.github.libxposed", name = "api", version.ref = "xposed-api" }
 libxposed-service = { group = "io.github.libxposed", name = "service", version.ref = "xposed-service" }
 lifecycle-runtime = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycle" }

@@ -2,10 +2,12 @@ package eu.hxreborn.amznkiller
 
 import android.app.Application
 import android.content.Context
+import android.content.SharedPreferences
 import android.util.Log
 import eu.hxreborn.amznkiller.prefs.Prefs
 import eu.hxreborn.amznkiller.prefs.PrefsRepository
 import eu.hxreborn.amznkiller.ui.viewmodel.UpdateViewModel
+import eu.hxreborn.amznkiller.work.RulesUpdateJob
 import io.github.libxposed.service.XposedService
 import io.github.libxposed.service.XposedServiceHelper
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -30,6 +32,16 @@ class App :
     private val _xposedState = MutableStateFlow(XposedState())
     val xposedState: StateFlow<XposedState> = _xposedState.asStateFlow()
 
+    // SharedPreferences holds listeners weakly, so this needs a strong reference
+    private val autoUpdateListener =
+        SharedPreferences.OnSharedPreferenceChangeListener { prefs, key ->
+            if (key ==
+                Prefs.AUTO_UPDATE.key
+            ) {
+                RulesUpdateJob.sync(this, Prefs.AUTO_UPDATE.read(prefs))
+            }
+        }
+
     override fun onCreate() {
         super.onCreate()
         val local = getSharedPreferences(Prefs.GROUP, MODE_PRIVATE)
@@ -38,6 +50,8 @@ class App :
                 runCatching { mService?.getRemotePreferences(Prefs.GROUP) }.getOrNull()
             }
         XposedServiceHelper.registerListener(this)
+        local.registerOnSharedPreferenceChangeListener(autoUpdateListener)
+        RulesUpdateJob.sync(this, prefsRepository.autoUpdate)
         UpdateViewModel.preload(this)
     }
 

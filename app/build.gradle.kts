@@ -44,7 +44,7 @@ android {
 
     @Suppress("UnstableApiUsage")
     androidResources {
-        localeFilters += "en"
+        localeFilters += listOf("en", "es")
     }
 
     signingConfigs {
@@ -136,6 +136,8 @@ dependencies {
     implementation(libs.lifecycle.runtime.compose)
     implementation(libs.lifecycle.viewmodel.compose)
     implementation(libs.core.ktx)
+    implementation(libs.webkit)
+    testImplementation(libs.junit)
 
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)

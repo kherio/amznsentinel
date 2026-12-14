@@ -35,6 +35,12 @@ import io.github.libxposed.api.XposedInterface
 
 @Volatile internal var hideRufus: Boolean = Prefs.HIDE_RUFUS.default
 
+@Volatile internal var showLaunchMessage: Boolean = Prefs.SHOW_LAUNCH_MESSAGE.default
+
+@Volatile internal var cleanShareLinks: Boolean = Prefs.CLEAN_SHARE_LINKS.default
+
+@Volatile internal var highlightMode: Boolean = Prefs.HIGHLIGHT_MODE.default
+
 @Volatile private var remotePrefs: SharedPreferences? = null
 
 @Volatile private var prefsListener: SharedPreferences.OnSharedPreferenceChangeListener? = null
@@ -81,10 +87,12 @@ internal fun uninstallHookPrefs() {
 internal fun loadHookPrefs(prefs: SharedPreferences) {
     runCatching {
         val raw = Prefs.CACHED_SELECTORS.read(prefs)
-        selectors =
+        val listed =
             SelectorSanitizer
                 .sanitize(raw.lineSequence())
                 .ifEmpty { EmbeddedSelectors.load() }
+        val custom = SelectorSanitizer.sanitize(Prefs.CUSTOM_RULES.read(prefs).lineSequence())
+        selectors = (listed + custom).distinct()
         debugLogs = Prefs.DEBUG_LOGS.read(prefs)
         injectionEnabled = Prefs.INJECTION_ENABLED.read(prefs)
         webviewDebugging = Prefs.WEBVIEW_DEBUGGING.read(prefs)
@@ -94,6 +102,9 @@ internal fun loadHookPrefs(prefs: SharedPreferences) {
         priceChartStore = PriceChartStore.fromPrefValue(Prefs.PRICE_CHART_STORE.read(prefs))
         disableVideoAutoplay = Prefs.DISABLE_VIDEO_AUTOPLAY.read(prefs)
         hideRufus = Prefs.HIDE_RUFUS.read(prefs)
+        showLaunchMessage = Prefs.SHOW_LAUNCH_MESSAGE.read(prefs)
+        cleanShareLinks = Prefs.CLEAN_SHARE_LINKS.read(prefs)
+        highlightMode = Prefs.HIGHLIGHT_MODE.read(prefs)
     }.onFailure { Logger.log(Log.ERROR, "prefs refresh", it) }
 }
 

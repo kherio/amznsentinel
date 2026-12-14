@@ -6,7 +6,7 @@
     <string name="info_restart_title">When changes apply</string>
     <string name="info_restart_summary">Rufus and dark mode need a force stop of Amazon. Other settings apply on the next page load</string>
     <string name="info_new_title">What AmznSentinel improves</string>
-    <string name="info_new_summary">Price chart store, safer rule updates and stricter autoplay blocking. Tap to read more</string>
+    <string name="info_new_summary">Daily rule updates, your own rules, clean links, no ad flash, Spanish and more. Tap to read more</string>
 
     <string name="fork_category">Improvements over AmznKiller</string>
     <string name="fork_store_title">Price chart store</string>
@@ -15,6 +15,14 @@
     <string name="fork_rules_summary">A failed update keeps your rules. The list is built in this repository</string>
     <string name="fork_autoplay_title">Stricter autoplay blocking</string>
     <string name="fork_autoplay_summary">Scrolling or tapping elsewhere no longer starts videos</string>
+    <string name="fork_daily_title">Rules update on their own</string>
+    <string name="fork_daily_summary">Checked once a day in the background</string>
+    <string name="fork_noflash_title">No ad flash</string>
+    <string name="fork_noflash_summary">Rules apply before the page is drawn, on WebViews that support it</string>
+    <string name="fork_tools_title">Highlight mode and your own rules</string>
+    <string name="fork_tools_summary">See what gets hidden and add selectors from the app</string>
+    <string name="fork_links_title">Clean shared links</string>
+    <string name="fork_links_summary">Shared and copied product links lose their tracking</string>
     <string name="fork_upstream_title">Based on AmznKiller</string>
     <string name="fork_upstream_summary">Original module by hxreborn, GPL-3.0</string>
 </resources>

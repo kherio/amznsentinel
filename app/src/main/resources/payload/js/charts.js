@@ -38,7 +38,7 @@
 
     var title = document.createElement('div');
     title.style.cssText = 'font-weight:bold;font-size:14px;margin-bottom:8px;color:' + titleColor;
-    title.textContent = 'Price History';
+    title.textContent = args.title || 'Price History';
     c.appendChild(title);
 
     var MIN_CHART_BYTES = 15000;

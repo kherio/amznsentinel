@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="star_on_github">Dar una estrella en GitHub</string>
+    <string name="kofi">Donar a hxreborn</string>
+    <string name="open_issue">Proponer una función o informar de un error</string>
+    <string name="open_issue_summary">Abre una incidencia en GitHub</string>
+    <string name="licenses">Licencias de código abierto</string>
+    <string name="licenses_summary">Bibliotecas usadas en la app</string>
+    <string name="settings_this_device">Este dispositivo</string>
+    <string name="settings_framework">Framework</string>
+    <string name="contributors">Colaboradores</string>
+    <string name="contributor_owner">Autor original</string>
+    <string name="contributor_stat_a11y">%1$s, %2$s</string>
+</resources>

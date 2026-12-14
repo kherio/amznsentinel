@@ -10,6 +10,16 @@ import java.lang.reflect.Method
 
 object WebViewHook {
     fun hook(xposed: XposedInterface) {
+        // registering before the first load is what covers the first page of each WebView
+        for (method in WebView::class.java.declaredMethods.filter { it.name == "loadUrl" }) {
+            hookGuarded(method) {
+                xposed.hook(method).intercept { chain ->
+                    (chain.thisObject as? WebView)?.let(PageRuntime::onLoadRequested)
+                    chain.proceed()
+                }
+            }
+        }
+
         for (method in WebViewClient::class.java.declaredMethods) {
             when (method.name) {
                 "onPageStarted" -> {

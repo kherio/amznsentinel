@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_desc">Oculta anuncios y productos patrocinados en Amazon Shopping y añade el historial de precios</string>
+    <string name="diagnostics_not_installed">No instalado</string>
+    <string name="diagnostics_not_active">No activo</string>
+    <string name="dashboard_shopping">Compras</string>
+    <string name="dashboard_amazon_appearance">Aspecto de Amazon</string>
+    <string name="status_blocking_title">Anuncios bloqueados</string>
+    <string name="status_blocking_body">%1$s, actualizadas %2$s</string>
+    <string name="status_blocking_action">Abrir Amazon</string>
+    <string name="status_refreshing_title">Actualizando reglas</string>
+    <string name="status_refreshing_body">Descargando las últimas reglas de bloqueo\u2026</string>
+    <string name="status_stale_title">Las reglas están desfasadas</string>
+    <string name="status_stale_body">Última actualización: %1$s. Actualiza para cubrir los nuevos formatos de anuncio</string>
+    <string name="status_stale_action">Actualizar reglas</string>
+    <string name="status_failed_title">No se han podido actualizar las reglas</string>
+    <string name="status_failed_body">Las reglas actuales siguen bloqueando anuncios. Revisa la conexión y vuelve a probar</string>
+    <string name="status_failed_action">Reintentar</string>
+    <string name="status_no_rules_title">Todavía no hay reglas</string>
+    <string name="status_no_rules_body">Descarga las reglas para empezar a ocultar anuncios</string>
+    <string name="status_no_rules_action">Descargar reglas</string>
+    <string name="status_paused_title">El bloqueo está en pausa</string>
+    <string name="status_paused_body">Amazon Shopping muestra anuncios hasta que vuelvas a activar Quitar anuncios</string>
+    <string name="status_no_amazon_title">Amazon Shopping no está instalada</string>
+    <string name="status_no_amazon_body">Instálala desde Play Store y AmznSentinel ocultará sus anuncios</string>
+    <string name="status_no_amazon_action">Instalar Amazon Shopping</string>
+    <string name="status_inactive_title">AmznSentinel no está activo</string>
+    <string name="status_inactive_body">Activa AmznSentinel en LSPosed o Vector y fuerza la detención de Amazon Shopping</string>
+    <string name="time_never">nunca</string>
+    <string name="time_just_now">ahora mismo</string>
+    <string name="time_under_15s">hace &lt; 15 s</string>
+    <string name="time_under_30s">hace &lt; 30 s</string>
+    <string name="time_under_1m">hace &lt; 1 min</string>
+    <string name="time_minutes_ago">hace %1$d min</string>
+    <string name="time_hours_ago">hace %1$d h</string>
+    <string name="time_days_ago">hace %1$d d</string>
+    <string name="cd_back">Volver</string>
+    <string name="snackbar_fetch_failed">No se han podido descargar las reglas. Se mantienen las actuales</string>
+    <string name="snackbar_no_selectors">No se han encontrado reglas de bloqueo</string>
+    <string name="snackbar_update_failed">Error al actualizar</string>
+    <string name="tab_dashboard">Inicio</string>
+    <string name="tab_settings">Ajustes</string>
+    <string name="settings_appearance">Apariencia</string>
+    <string name="settings_theme">Tema</string>
+    <string name="settings_theme_system">Sistema</string>
+    <string name="settings_theme_light">Claro</string>
+    <string name="settings_theme_dark">Oscuro</string>
+    <string name="settings_dynamic_color">Color dinámico</string>
+    <string name="settings_rules">Reglas</string>
+    <string name="settings_ad_blocking">Bloqueo de anuncios</string>
+    <string name="settings_advanced">Avanzado</string>
+    <string name="settings_debug_logs">Registros de depuración</string>
+    <string name="settings_dynamic_color_summary">Usar los colores del fondo de pantalla</string>
+    <string name="settings_content_filtering">Quitar anuncios</string>
+    <string name="settings_content_filtering_summary">Ocultar anuncios y productos patrocinados en Amazon Shopping</string>
+    <string name="settings_price_chart_keepa">Gráfica de precios de Keepa</string>
+    <string name="settings_price_chart_keepa_summary">Mostrar el historial de Keepa en las páginas de producto</string>
+    <string name="settings_price_chart_camel">Gráfica de CamelCamelCamel</string>
+    <string name="settings_price_chart_camel_summary">Mostrar el historial de CamelCamelCamel en las páginas de producto</string>
+    <string name="settings_price_chart_store">Tienda de la gráfica</string>
+    <string name="settings_price_chart_store_auto">La de la página</string>
+    <string name="settings_disable_video_autoplay">Sin reproducción automática</string>
+    <string name="settings_disable_video_autoplay_summary">Los vídeos no arrancan solos. Toca para reproducir</string>
+    <string name="settings_hide_rufus">Ocultar Rufus IA</string>
+    <string name="settings_hide_rufus_summary">Oculta el asistente Rufus. Fuerza la detención de Amazon Shopping para aplicarlo</string>
+    <string name="settings_dark_mode">Modo oscuro (experimental)</string>
+    <string name="settings_dark_mode_summary">Requiere Android 15 o posterior. Algunas ROM que no son de Pixel no lo admiten. Fuerza la detención de Amazon Shopping para aplicarlo</string>
+    <string name="settings_force_dark_off">No</string>
+    <string name="settings_force_dark_follow_system">Sistema</string>
+    <string name="settings_force_dark_on">Sí</string>
+    <string name="settings_webview_debugging">Depuración de WebView</string>
+    <string name="settings_webview_debugging_summary">Conectar DevTools a las WebView de Amazon Shopping</string>
+    <string name="settings_debug_logs_summary">Guarda registros detallados. Desactívalo al terminar de depurar</string>
+    <string name="settings_hide_launcher_icon">Ocultar icono</string>
+    <string name="settings_hide_launcher_icon_summary">Quita AmznSentinel del cajón de apps. Se abre desde el gestor de LSPosed</string>
+    <string name="settings_filter_sources">Origen de las reglas</string>
+    <string name="settings_filter_sources_summary">Elige de dónde descargar las reglas de bloqueo</string>
+    <string name="settings_filter_list_default">Predeterminado</string>
+    <string name="settings_background_sync">Actualizar reglas automáticamente</string>
+    <string name="settings_background_sync_summary">Descarga las reglas nuevas una vez al día, aunque no abras la app</string>
+    <string name="settings_selector_url_dialog_title">URL de las reglas</string>
+    <string name="settings_selector_url_dialog_subtitle">Introduce la URL de una lista de reglas de bloqueo</string>
+    <string name="settings_selector_url_save">Guardar</string>
+    <string name="settings_selector_url_test">Probar</string>
+    <string name="settings_selector_url_testing">Probando\u2026</string>
+    <string name="settings_selector_url_test_found">%1$d reglas encontradas</string>
+    <string name="settings_selector_url_test_partial">Error al descargar. Se usan %1$d reglas incluidas</string>
+    <string name="settings_selector_url_test_failed">Error: %1$s</string>
+    <string name="settings_selector_url_https_required">Debe empezar por https://</string>
+    <string name="settings_about">Acerca de</string>
+    <string name="settings_diagnostics">Diagnóstico</string>
+    <string name="settings_diagnostics_summary">Versiones para incluir en un informe de errores</string>
+    <string name="diagnostics_framework">Framework Xposed</string>
+    <string name="diagnostics_webview">WebView</string>
+    <string name="diagnostics_device">Dispositivo</string>
+    <string name="diagnostics_android">Android</string>
+    <string name="diagnostics_copy">Copiar</string>
+    <string name="diagnostics_close">Cerrar</string>
+    <string name="diagnostics_copied">Copiado</string>
+    <string name="settings_git_repo">Código fuente</string>
+    <string name="settings_licenses">Licencias de terceros</string>
+    <string name="highlight_title">Resaltar en vez de ocultar</string>
+    <string name="highlight_summary">Marca lo que ocultarían las reglas y lo cuenta en la página. Toca el contador para ver qué reglas coinciden</string>
+    <string name="custom_rules_title">Tus propias reglas</string>
+    <string name="custom_rules_summary">Oculta lo que quieras con un selector CSS</string>
+    <string name="custom_rules_help">Un selector CSS por línea. Las líneas que empiezan por ! son comentarios</string>
+    <string name="custom_rules_ignored">No válidas, se ignorarán:\n%1$s</string>
+    <string name="clean_links_title">Limpiar enlaces compartidos</string>
+    <string name="clean_links_summary">Quita el rastreo de los enlaces de Amazon que compartas o copies</string>
+    <string name="launch_message_title">Aviso al abrir Amazon</string>
+    <string name="launch_message_summary">Muestra un aviso breve de que el módulo está activo</string>
+    <string-array name="taglines">
+        <item>Jeff no echará de menos esos 2 céntimos</item>
+        <item>Amazon como debería ser</item>
+        <item>Mirar escaparates sin que te miren</item>
+        <item>Productos patrocinados retirados</item>
+        <item>Lo siento Jeff, hoy no</item>
+        <item>Porque los anuncios cansan</item>
+        <item>Todo limpio</item>
+        <item>Jeff ya tiene bastantes yates. Hoy sin anuncios</item>
+        <item>Un dólar menos para el cohete</item>
+        <item>Blue Origin puede esperar. Compra en paz</item>
+        <item>La cartera de Jeff ya está llena</item>
+        <item>404: anuncios no encontrados</item>
+        <item>Amazon, pero más limpio</item>
+        <item>Inject: display none</item>
+        <item>DOM limpio</item>
+        <item>Contenido patrocinado: null</item>
+        <item>Cero anuncios incluidos</item>
+        <item>Aquí no hay inyecciones</item>
+        <item>Bloqueo de anuncios activado</item>
+        <item>!anuncios</item>
+    </string-array>
+    <string name="easter_shareholder_already">No hace falta. Ya eres accionista de Amazon</string>
+    <plurals name="easter_shareholder_countdown">
+        <item quantity="one">Te falta %d paso para ser accionista de Amazon</item>
+        <item quantity="other">Te faltan %d pasos para ser accionista de Amazon</item>
+    </plurals>
+</resources>

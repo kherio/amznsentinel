@@ -4,13 +4,19 @@ import android.webkit.WebView
 import eu.hxreborn.amznkiller.xposed.hook.forceDarkWebview
 import eu.hxreborn.amznkiller.xposed.injector.CssInjector
 import eu.hxreborn.amznkiller.xposed.injector.DarkModeInjector
+import eu.hxreborn.amznkiller.xposed.injector.EarlyHideInjector
 import eu.hxreborn.amznkiller.xposed.injector.PriceChartsInjector
 import eu.hxreborn.amznkiller.xposed.injector.VideoAutoplayInjector
 import eu.hxreborn.amznkiller.xposed.injector.WebViewDebuggingGate
 
 object PageRuntime {
+    fun onLoadRequested(webView: WebView) {
+        EarlyHideInjector.sync(webView)
+    }
+
     fun onPageStarted(webView: WebView) {
         CssInjector.onNavigation(webView)
+        EarlyHideInjector.sync(webView)
         if (!forceDarkWebview) return
         DarkModeInjector.inject(webView)
     }

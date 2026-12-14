@@ -44,13 +44,17 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.outlined.Balance
+import androidx.compose.material.icons.outlined.Bolt
 import androidx.compose.material.icons.outlined.Coffee
 import androidx.compose.material.icons.outlined.Description
+import androidx.compose.material.icons.outlined.EditNote
 import androidx.compose.material.icons.outlined.Extension
 import androidx.compose.material.icons.outlined.Favorite
 import androidx.compose.material.icons.outlined.History
 import androidx.compose.material.icons.outlined.Lightbulb
+import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material.icons.outlined.NewReleases
+import androidx.compose.material.icons.outlined.Schedule
 import androidx.compose.material.icons.outlined.Sell
 import androidx.compose.material.icons.outlined.StarOutline
 import androidx.compose.material.icons.outlined.Storefront
@@ -321,6 +325,10 @@ private fun ForkGroup(onOpenUrl: (String) -> Unit) {
             Triple(Icons.Outlined.Storefront, R.string.fork_store_title, R.string.fork_store_summary),
             Triple(Icons.Outlined.Sync, R.string.fork_rules_title, R.string.fork_rules_summary),
             Triple(Icons.Outlined.VideocamOff, R.string.fork_autoplay_title, R.string.fork_autoplay_summary),
+            Triple(Icons.Outlined.Schedule, R.string.fork_daily_title, R.string.fork_daily_summary),
+            Triple(Icons.Outlined.Bolt, R.string.fork_noflash_title, R.string.fork_noflash_summary),
+            Triple(Icons.Outlined.EditNote, R.string.fork_tools_title, R.string.fork_tools_summary),
+            Triple(Icons.Outlined.Link, R.string.fork_links_title, R.string.fork_links_summary),
         )
     Group(stringResource(R.string.fork_category), changes.size + 1) { index, shape ->
         val change = changes.getOrNull(index)
