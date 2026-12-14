@@ -11,6 +11,7 @@ import eu.hxreborn.amznkiller.xposed.js.ScriptRepository
 import eu.hxreborn.amznkiller.xposed.js.WebViewJsExecutor
 import eu.hxreborn.amznkiller.xposed.runtime.AmazonUrlInfo
 import org.json.JSONObject
+import java.util.Locale
 
 object PriceChartsInjector {
     fun inject(
@@ -37,6 +38,16 @@ object PriceChartsInjector {
                 put("dark", forceDarkWebview)
                 put("keepa", showKeepa)
                 put("camel", showCamel)
+                put(
+                    "title",
+                    if (Locale.getDefault().language ==
+                        "es"
+                    ) {
+                        "Historial de precios"
+                    } else {
+                        "Price History"
+                    },
+                )
             }
         val script =
             ScriptRepository.get(ScriptId.CHARTS) + "\n" + "window.AmznKiller.injectCharts($args);"

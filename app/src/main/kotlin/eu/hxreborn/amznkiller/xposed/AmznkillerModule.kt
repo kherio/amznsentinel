@@ -12,10 +12,12 @@ import eu.hxreborn.amznkiller.selectors.EmbeddedSelectors
 import eu.hxreborn.amznkiller.util.Logger
 import eu.hxreborn.amznkiller.xposed.hook.ForceDarkHook
 import eu.hxreborn.amznkiller.xposed.hook.RufusHook
+import eu.hxreborn.amznkiller.xposed.hook.ShareLinkHook
 import eu.hxreborn.amznkiller.xposed.hook.WebViewHook
 import eu.hxreborn.amznkiller.xposed.hook.installHookPrefs
 import eu.hxreborn.amznkiller.xposed.hook.selectors
 import eu.hxreborn.amznkiller.xposed.hook.setFallbackSelectors
+import eu.hxreborn.amznkiller.xposed.hook.showLaunchMessage
 import eu.hxreborn.amznkiller.xposed.hook.uninstallHookPrefs
 import io.github.libxposed.api.XposedModule
 import io.github.libxposed.api.XposedModuleInterface.HotReloadedParam
@@ -23,6 +25,7 @@ import io.github.libxposed.api.XposedModuleInterface.HotReloadingParam
 import io.github.libxposed.api.XposedModuleInterface.ModuleLoadedParam
 import io.github.libxposed.api.XposedModuleInterface.PackageReadyParam
 import java.lang.reflect.Executable
+import java.util.Locale
 
 @PublishedApi
 internal lateinit var module: AmznkillerModule
@@ -81,6 +84,7 @@ class AmznkillerModule : XposedModule() {
             ForceDarkHook.hook(this, classLoader, previousExecutables)
         }
         installGuarded("RufusHook") { RufusHook.hook(this, classLoader) }
+        installGuarded("ShareLinkHook") { ShareLinkHook.hook(this) }
     }
 
     private inline fun installGuarded(
@@ -106,7 +110,8 @@ class AmznkillerModule : XposedModule() {
                     val foregroundImportance =
                         ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND
                     if (info.importance != foregroundImportance) return@postDelayed
-                    Toast.makeText(appContext, TOAST_MESSAGES.random(), Toast.LENGTH_SHORT).show()
+                    if (!showLaunchMessage) return@postDelayed
+                    Toast.makeText(appContext, toastMessages().random(), Toast.LENGTH_SHORT).show()
                 }
             },
             TOAST_DELAY_MS,
@@ -121,6 +126,15 @@ class AmznkillerModule : XposedModule() {
                 .invoke(null) as? Application
         }.getOrNull()
 
+    private fun toastMessages(): Array<String> =
+        if (Locale.getDefault().language ==
+            "es"
+        ) {
+            SPANISH_MESSAGES
+        } else {
+            TOAST_MESSAGES
+        }
+
     companion object {
         const val TAG = "AmznKiller"
 
@@ -133,6 +147,15 @@ class AmznkillerModule : XposedModule() {
                 "CSS injected. You're welcome",
                 "Jeff won't see you coming",
                 "Ad-free mode: enabled",
+            )
+
+        private val SPANISH_MESSAGES =
+            arrayOf(
+                "Compra sin anuncios",
+                "Cero anuncios. A disfrutar",
+                "CSS inyectado. De nada",
+                "Jeff no te verá venir",
+                "Modo sin anuncios activado",
             )
     }
 }

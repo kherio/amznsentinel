@@ -88,7 +88,7 @@
     <string name="settings_filter_sources_summary">Choose where to download blocking rules</string>
     <string name="settings_filter_list_default">Use default</string>
     <string name="settings_background_sync">Update rules automatically</string>
-    <string name="settings_background_sync_summary">Check for rule updates when you open AmznSentinel</string>
+    <string name="settings_background_sync_summary">Download new rules once a day, even if you don\'t open the app</string>
     <string name="settings_selector_url_dialog_title">Rule source URL</string>
     <string name="settings_selector_url_dialog_subtitle">Enter the URL of a blocking rule list</string>
     <string name="settings_selector_url_save">Save</string>
@@ -111,6 +111,17 @@
     <string name="diagnostics_copied">Copied</string>
     <string name="settings_git_repo">Source code</string>
     <string name="settings_licenses">Third-party licenses</string>
+
+    <string name="highlight_title">Highlight instead of hiding</string>
+    <string name="highlight_summary">Outline what the rules would hide and count it on the page. Tap the counter to see which rules match</string>
+    <string name="custom_rules_title">Your own rules</string>
+    <string name="custom_rules_summary">Hide anything else with a CSS selector</string>
+    <string name="custom_rules_help">One CSS selector per line. Lines starting with ! are comments</string>
+    <string name="custom_rules_ignored">Not valid, will be ignored:\n%1$s</string>
+    <string name="clean_links_title">Clean shared links</string>
+    <string name="clean_links_summary">Remove tracking from the Amazon links you share or copy.</string>
+    <string name="launch_message_title">Message when Amazon opens</string>
+    <string name="launch_message_summary">Show a short notice that the module is active</string>
 
     <string-array name="taglines">
         <item>Jeff won\'t miss the $0.02</item>

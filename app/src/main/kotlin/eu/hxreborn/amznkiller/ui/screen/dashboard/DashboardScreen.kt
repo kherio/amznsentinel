@@ -16,8 +16,12 @@ import androidx.compose.material.icons.automirrored.outlined.ShowChart
 import androidx.compose.material.icons.automirrored.outlined.TrendingUp
 import androidx.compose.material.icons.outlined.Block
 import androidx.compose.material.icons.outlined.DarkMode
+import androidx.compose.material.icons.outlined.EditNote
+import androidx.compose.material.icons.outlined.Highlight
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material.icons.outlined.NewReleases
+import androidx.compose.material.icons.outlined.Notifications
 import androidx.compose.material.icons.outlined.RestartAlt
 import androidx.compose.material.icons.outlined.SmartToy
 import androidx.compose.material.icons.outlined.Storefront
@@ -47,6 +51,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
@@ -110,6 +115,7 @@ fun DashboardScreen(
         onSwitch = viewModel::savePref,
         onForceDarkMode = { viewModel.savePref(Prefs.FORCE_DARK_MODE, it.prefValue) },
         onPriceChartStore = { viewModel.savePref(Prefs.PRICE_CHART_STORE, it.prefValue) },
+        onCustomRules = { viewModel.savePref(Prefs.CUSTOM_RULES, it) },
     )
 }
 
@@ -126,7 +132,20 @@ private fun DashboardContent(
     onSwitch: (PrefSpec<Boolean>, Boolean) -> Unit,
     onForceDarkMode: (ForceDarkMode) -> Unit,
     onPriceChartStore: (PriceChartStore) -> Unit,
+    onCustomRules: (String) -> Unit = {},
 ) {
+    var showRulesDialog by rememberSaveable { mutableStateOf(false) }
+    if (showRulesDialog) {
+        CustomRulesDialog(
+            currentRules = state.customRules,
+            onSave = {
+                onCustomRules(it)
+                showRulesDialog = false
+            },
+            onDismiss = { showRulesDialog = false },
+        )
+    }
+
     val resources = LocalResources.current
     val tagline = rememberSaveable { resources.getStringArray(R.array.taglines).random() }
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
@@ -203,7 +222,7 @@ private fun DashboardContent(
                     )
 
                     switchPreference(
-                        modifier = Modifier.groupedPreference(surface, shapeForPosition(1, 0)),
+                        modifier = Modifier.groupedPreference(surface, shapeForPosition(3, 0)),
                         key = "remove_ads",
                         value = state.injectionEnabled,
                         icon = { Icon(Icons.Outlined.Block, contentDescription = null) },
@@ -212,12 +231,45 @@ private fun DashboardContent(
                         onValueChange = { onSwitch(Prefs.INJECTION_ENABLED, it) },
                     )
 
+                    item { Spacer(Modifier.height(Tokens.PreferenceItemGap)) }
+
+                    switchPreference(
+                        modifier = Modifier.groupedPreference(surface, shapeForPosition(3, 1)),
+                        key = "highlight_mode",
+                        value = state.highlightMode,
+                        icon = { Icon(Icons.Outlined.Highlight, contentDescription = null) },
+                        title = { PreferenceTitle(R.string.highlight_title) },
+                        summary = { Text(stringResource(R.string.highlight_summary)) },
+                        onValueChange = { onSwitch(Prefs.HIGHLIGHT_MODE, it) },
+                    )
+
+                    item { Spacer(Modifier.height(Tokens.PreferenceItemGap)) }
+
+                    item(key = "custom_rules") {
+                        val count = ruleLines(state.customRules).size
+                        Preference(
+                            modifier = Modifier.groupedPreference(surface, shapeForPosition(3, 2)),
+                            icon = { Icon(Icons.Outlined.EditNote, contentDescription = null) },
+                            title = { PreferenceTitle(R.string.custom_rules_title) },
+                            summary = {
+                                Text(
+                                    if (count == 0) {
+                                        stringResource(R.string.custom_rules_summary)
+                                    } else {
+                                        pluralStringResource(R.plurals.dashboard_rules_count, count, count)
+                                    },
+                                )
+                            },
+                            onClick = { showRulesDialog = true },
+                        )
+                    }
+
                     preferenceCategory(
                         key = "category_shopping",
                         title = { Text(stringResource(R.string.dashboard_shopping)) },
                     )
 
-                    val shoppingItemCount = 5
+                    val shoppingItemCount = 7
                     switchPreference(
                         modifier = Modifier.groupedPreference(surface, shapeForPosition(shoppingItemCount, 0)),
                         key = "price_chart_keepa",
@@ -281,6 +333,30 @@ private fun DashboardContent(
                         title = { PreferenceTitle(R.string.settings_disable_video_autoplay) },
                         summary = { Text(stringResource(R.string.settings_disable_video_autoplay_summary)) },
                         onValueChange = { onSwitch(Prefs.DISABLE_VIDEO_AUTOPLAY, it) },
+                    )
+
+                    item { Spacer(Modifier.height(Tokens.PreferenceItemGap)) }
+
+                    switchPreference(
+                        modifier = Modifier.groupedPreference(surface, shapeForPosition(shoppingItemCount, 5)),
+                        key = "clean_share_links",
+                        value = state.cleanShareLinks,
+                        icon = { Icon(Icons.Outlined.Link, contentDescription = null) },
+                        title = { PreferenceTitle(R.string.clean_links_title) },
+                        summary = { Text(stringResource(R.string.clean_links_summary)) },
+                        onValueChange = { onSwitch(Prefs.CLEAN_SHARE_LINKS, it) },
+                    )
+
+                    item { Spacer(Modifier.height(Tokens.PreferenceItemGap)) }
+
+                    switchPreference(
+                        modifier = Modifier.groupedPreference(surface, shapeForPosition(shoppingItemCount, 6)),
+                        key = "show_launch_message",
+                        value = state.showLaunchMessage,
+                        icon = { Icon(Icons.Outlined.Notifications, contentDescription = null) },
+                        title = { PreferenceTitle(R.string.launch_message_title) },
+                        summary = { Text(stringResource(R.string.launch_message_summary)) },
+                        onValueChange = { onSwitch(Prefs.SHOW_LAUNCH_MESSAGE, it) },
                     )
 
                     preferenceCategory(

@@ -28,6 +28,10 @@ object Prefs {
     val HIDE_RUFUS = boolPref("hide_rufus", false)
     val LAST_REFRESH_FAILED = boolPref("last_refresh_failed", false)
     val AUTO_UPDATE = boolPref("auto_update", true)
+    val SHOW_LAUNCH_MESSAGE = boolPref("show_launch_message", true)
+    val CLEAN_SHARE_LINKS = boolPref("clean_share_links", true)
+    val HIGHLIGHT_MODE = boolPref("highlight_mode", false)
+    val CUSTOM_RULES = stringPref("custom_rules", "")
 
     val DARK_THEME_CONFIG = stringPref("dark_theme_config", "follow_system")
     val USE_DYNAMIC_COLOR = boolPref("use_dynamic_color", true)
@@ -51,6 +55,10 @@ object Prefs {
             PRICE_CHART_STORE,
             DISABLE_VIDEO_AUTOPLAY,
             AUTO_UPDATE,
+            SHOW_LAUNCH_MESSAGE,
+            CLEAN_SHARE_LINKS,
+            HIGHLIGHT_MODE,
+            CUSTOM_RULES,
             DARK_THEME_CONFIG,
             USE_DYNAMIC_COLOR,
         )

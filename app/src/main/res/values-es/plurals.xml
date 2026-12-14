@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="dashboard_rules_count">
+        <item quantity="one">%d regla</item>
+        <item quantity="other">%d reglas</item>
+    </plurals>
+    <plurals name="delta_added_a11y">
+        <item quantity="one">%d regla añadida</item>
+        <item quantity="other">%d reglas añadidas</item>
+    </plurals>
+    <plurals name="delta_removed_a11y">
+        <item quantity="one">%d regla eliminada</item>
+        <item quantity="other">%d reglas eliminadas</item>
+    </plurals>
+    <plurals name="contributor_lines_added_a11y">
+        <item quantity="one">%d línea añadida</item>
+        <item quantity="other">%d líneas añadidas</item>
+    </plurals>
+    <plurals name="contributor_lines_removed_a11y">
+        <item quantity="one">%d línea eliminada</item>
+        <item quantity="other">%d líneas eliminadas</item>
+    </plurals>
+</resources>

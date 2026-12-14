@@ -27,6 +27,13 @@ AmznSentinel is a fork of [AmznKiller](https://github.com/hxreborn/amznkiller) b
 | Video autoplay | Scrolling or tapping elsewhere no longer lets videos play | 2.7.0 |
 | Rules | The list is built in this repository, and a source that fails to download stops the update | 2.7.1 |
 | App | Notes and improvements shown on the home and About screens | 2.7.1 |
+| Rules | Updated once a day in the background, without opening the app | 2.8.0 |
+| Rules | Hidden before the page is drawn, so ads no longer flash | 2.8.0 |
+| Rules | **Your own rules**, added from the app | 2.8.0 |
+| Rules | **Highlight instead of hiding**, with a counter on the page | 2.8.0 |
+| Sharing | Amazon links you share or copy lose their tracking | 2.8.0 |
+| App | Spanish translation | 2.8.0 |
+| App | The message shown when Amazon opens can be turned off | 2.8.0 |
 
 ## Features
 
@@ -35,7 +42,11 @@ AmznSentinel is a fork of [AmznKiller](https://github.com/hxreborn/amznkiller) b
 - **Hide Rufus AI**: removes Amazon's Rufus assistant.
 - **Disable video autoplay**: videos wait for a tap.
 - **Dark mode**: forces a dark theme on Amazon. Experimental, see [Force dark](#force-dark).
-- **Rule updates**: ships with built-in rules and updates them from this repository's list, or from a list URL you set.
+- **Rule updates**: ships with built-in rules and updates them once a day from this repository's list, or from a list URL you set.
+- **Your own rules**: hide anything else with a CSS selector, one per line.
+- **Highlight mode**: outlines what the rules would hide and counts it. Tap the counter to see which rules match.
+- **Clean shared links**: product links you share or copy become `amazon.es/dp/ASIN`. Short `amzn.eu` links stay as Amazon creates them.
+- **English and Spanish.**
 - **App updates**: installs new versions from GitHub releases after checking the checksum and the signing key.
 
 ## Before and after
@@ -91,7 +102,7 @@ Then:
 2. Force stop Amazon Shopping and open it again.
 3. Open AmznSentinel. The dashboard says Ads are blocked once the module is active.
 
-Settings apply while Amazon is running, on the next page load: Remove ads, rule updates, Keepa, CamelCamelCamel, video autoplay and WebView debugging. Hide Rufus AI and Dark mode need a force stop of Amazon Shopping.
+Settings apply while Amazon is running, on the next page load: Remove ads, rule updates, Keepa, CamelCamelCamel, video autoplay, highlight mode, your own rules, clean shared links, the opening message and WebView debugging. Hide Rufus AI and Dark mode need a force stop of Amazon Shopping.
 
 AmznSentinel targets libxposed API 102, so on a framework with hot reload a new version takes effect without restarting Amazon.
 

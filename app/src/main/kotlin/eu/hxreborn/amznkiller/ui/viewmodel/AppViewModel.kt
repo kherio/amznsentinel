@@ -13,8 +13,8 @@ import eu.hxreborn.amznkiller.XposedState
 import eu.hxreborn.amznkiller.prefs.PrefSpec
 import eu.hxreborn.amznkiller.prefs.Prefs
 import eu.hxreborn.amznkiller.prefs.PrefsRepository
-import eu.hxreborn.amznkiller.selectors.MergeResult
-import eu.hxreborn.amznkiller.selectors.SelectorUpdater
+import eu.hxreborn.amznkiller.selectors.RefreshResult
+import eu.hxreborn.amznkiller.selectors.RulesRefresher
 import eu.hxreborn.amznkiller.ui.state.DashboardUiState
 import eu.hxreborn.amznkiller.ui.state.SelectorSyncEvent
 import eu.hxreborn.amznkiller.ui.state.SelectorSyncOutcome
@@ -82,6 +82,10 @@ open class AppViewModel(
                 priceChartStore = prefs.priceChartStore,
                 disableVideoAutoplay = prefs.disableVideoAutoplay,
                 hideRufus = prefs.hideRufus,
+                showLaunchMessage = prefs.showLaunchMessage,
+                cleanShareLinks = prefs.cleanShareLinks,
+                highlightMode = prefs.highlightMode,
+                customRules = prefs.customRules,
                 forceDarkMode = prefs.forceDarkMode,
                 lastRefreshOutcome = outcome,
             )
@@ -125,37 +129,23 @@ open class AppViewModel(
             val mark = TimeSource.Monotonic.markNow()
             try {
                 repository.save(Prefs.LAST_REFRESH_FAILED, false)
-                val oldSelectors = repository.currentSelectors.toSet()
                 runCatching {
-                    val url = repository.selectorUrl
-                    val result = SelectorUpdater.fetchMerged(url)
-                    if (result.selectors.isEmpty()) {
-                        emitFailure(R.string.snackbar_no_selectors)
-                        return@runCatching
-                    }
-                    when (result) {
-                        is MergeResult.Partial -> {
-                            // bundled rules only seed an empty cache, never replace downloaded ones
-                            if (oldSelectors.isEmpty()) {
-                                val merged = result.selectors.sorted().joinToString("\n")
-                                repository.save(Prefs.CACHED_SELECTORS, merged)
-                            }
+                    when (val result = RulesRefresher.refresh(repository)) {
+                        RefreshResult.NoRules -> {
+                            emitFailure(R.string.snackbar_no_selectors)
+                        }
+
+                        RefreshResult.FetchFailed -> {
                             emitFailure(R.string.snackbar_fetch_failed)
                         }
 
-                        is MergeResult.Success -> {
-                            val added = (result.selectors - oldSelectors).size
-                            val removed = (oldSelectors - result.selectors).size
-                            val merged = result.selectors.sorted().joinToString("\n")
-                            repository.save(Prefs.CACHED_SELECTORS, merged)
-                            repository.save(Prefs.LAST_FETCHED, System.currentTimeMillis())
-                            repository.save(Prefs.LAST_REFRESH_FAILED, false)
+                        is RefreshResult.Updated -> {
                             lastRefreshOutcome.value =
                                 SelectorSyncOutcome(
-                                    if (added == 0 && removed == 0) {
+                                    if (result.added == 0 && result.removed == 0) {
                                         SelectorSyncEvent.UpToDate
                                     } else {
-                                        SelectorSyncEvent.Updated(added, removed)
+                                        SelectorSyncEvent.Updated(result.added, result.removed)
                                     },
                                 )
                         }

@@ -2,6 +2,7 @@ package eu.hxreborn.amznkiller.ui.state
 
 import androidx.compose.runtime.Immutable
 import eu.hxreborn.amznkiller.prefs.ForceDarkMode
+import eu.hxreborn.amznkiller.prefs.Prefs
 import eu.hxreborn.amznkiller.prefs.PriceChartStore
 
 sealed interface DashboardUiState {
@@ -23,5 +24,9 @@ sealed interface DashboardUiState {
         val hideRufus: Boolean,
         val forceDarkMode: ForceDarkMode,
         val lastRefreshOutcome: SelectorSyncOutcome?,
+        val showLaunchMessage: Boolean = Prefs.SHOW_LAUNCH_MESSAGE.default,
+        val cleanShareLinks: Boolean = Prefs.CLEAN_SHARE_LINKS.default,
+        val highlightMode: Boolean = Prefs.HIGHLIGHT_MODE.default,
+        val customRules: String = Prefs.CUSTOM_RULES.default,
     ) : DashboardUiState
 }

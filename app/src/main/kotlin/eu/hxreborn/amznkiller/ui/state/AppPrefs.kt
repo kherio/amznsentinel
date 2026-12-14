@@ -23,4 +23,8 @@ data class AppPrefs(
     val darkThemeConfig: DarkThemeConfig = DarkThemeConfig.FOLLOW_SYSTEM,
     val useDynamicColor: Boolean = Prefs.USE_DYNAMIC_COLOR.default,
     val isRefreshFailed: Boolean = false,
+    val showLaunchMessage: Boolean = Prefs.SHOW_LAUNCH_MESSAGE.default,
+    val cleanShareLinks: Boolean = Prefs.CLEAN_SHARE_LINKS.default,
+    val highlightMode: Boolean = Prefs.HIGHLIGHT_MODE.default,
+    val customRules: String = Prefs.CUSTOM_RULES.default,
 )
