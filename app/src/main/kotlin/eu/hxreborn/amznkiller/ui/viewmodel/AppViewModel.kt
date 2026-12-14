@@ -79,6 +79,7 @@ open class AppViewModel(
                 injectionEnabled = prefs.injectionEnabled,
                 priceChartKeepa = prefs.priceChartKeepa,
                 priceChartCamel = prefs.priceChartCamel,
+                priceChartStore = prefs.priceChartStore,
                 disableVideoAutoplay = prefs.disableVideoAutoplay,
                 hideRufus = prefs.hideRufus,
                 forceDarkMode = prefs.forceDarkMode,
@@ -134,9 +135,12 @@ open class AppViewModel(
                     }
                     when (result) {
                         is MergeResult.Partial -> {
-                            val merged = result.selectors.sorted().joinToString("\n")
-                            repository.save(Prefs.CACHED_SELECTORS, merged)
-                            emitFailure(R.string.snackbar_fetch_failed_bundled)
+                            // bundled rules only seed an empty cache, never replace downloaded ones
+                            if (oldSelectors.isEmpty()) {
+                                val merged = result.selectors.sorted().joinToString("\n")
+                                repository.save(Prefs.CACHED_SELECTORS, merged)
+                            }
+                            emitFailure(R.string.snackbar_fetch_failed)
                         }
 
                         is MergeResult.Success -> {

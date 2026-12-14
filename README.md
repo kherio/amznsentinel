@@ -14,7 +14,7 @@
 An Xposed module that hides ads and sponsored products in the Amazon Shopping app. It injects CSS rules into Amazon's pages that hide the ad markup and leave the rest of the page alone.
 
 - **Remove ads**: hides sponsored results, ad slots and sponsored video carousels.
-- **Price history**: adds Keepa and CamelCamelCamel charts to product pages, each with its own switch. Keepa covers Amazon US, UK, DE, FR, JP, CA, IT, ES, IN, MX, BR and AU. CamelCamelCamel covers the same stores except IN, MX and BR.
+- **Price history**: adds Keepa and CamelCamelCamel charts to product pages, each with its own switch. Keepa covers Amazon US, UK, DE, FR, JP, CA, IT, ES, IN, MX, BR and AU. CamelCamelCamel covers the same stores except IN, MX and BR. Charts follow the store of the open page, or a store you pick under Price chart store. Pages from stores a tracker does not cover get no chart.
 - **Hide Rufus AI**: removes Amazon's Rufus assistant.
 - **Disable video autoplay**: videos wait for a tap.
 - **Dark mode**: forces a dark theme on Amazon. Experimental, see [Force dark](#force-dark).

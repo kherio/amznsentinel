@@ -4,6 +4,7 @@ import android.app.Application
 import eu.hxreborn.amznkiller.contributors.ContributorRow
 import eu.hxreborn.amznkiller.prefs.ForceDarkMode
 import eu.hxreborn.amznkiller.prefs.PrefSpec
+import eu.hxreborn.amznkiller.prefs.PriceChartStore
 import eu.hxreborn.amznkiller.ui.state.DashboardUiState
 import eu.hxreborn.amznkiller.ui.state.SettingsUiState
 import eu.hxreborn.amznkiller.ui.theme.DarkThemeConfig
@@ -30,6 +31,7 @@ internal object PreviewFixtures {
             injectionEnabled = true,
             priceChartKeepa = true,
             priceChartCamel = false,
+            priceChartStore = PriceChartStore.AUTO,
             disableVideoAutoplay = true,
             hideRufus = false,
             forceDarkMode = ForceDarkMode.FOLLOW_SYSTEM,

@@ -8,6 +8,8 @@ import android.os.Looper
 import android.util.Log
 import eu.hxreborn.amznkiller.prefs.ForceDarkMode
 import eu.hxreborn.amznkiller.prefs.Prefs
+import eu.hxreborn.amznkiller.prefs.PriceChartStore
+import eu.hxreborn.amznkiller.selectors.EmbeddedSelectors
 import eu.hxreborn.amznkiller.selectors.SelectorSanitizer
 import eu.hxreborn.amznkiller.util.Logger
 import eu.hxreborn.amznkiller.xposed.injector.WebViewDebuggingGate
@@ -26,6 +28,8 @@ import io.github.libxposed.api.XposedInterface
 @Volatile internal var priceChartKeepa: Boolean = Prefs.PRICE_CHART_KEEPA.default
 
 @Volatile internal var priceChartCamel: Boolean = Prefs.PRICE_CHART_CAMEL.default
+
+@Volatile internal var priceChartStore: PriceChartStore = PriceChartStore.AUTO
 
 @Volatile internal var disableVideoAutoplay: Boolean = Prefs.DISABLE_VIDEO_AUTOPLAY.default
 
@@ -77,13 +81,17 @@ internal fun uninstallHookPrefs() {
 internal fun loadHookPrefs(prefs: SharedPreferences) {
     runCatching {
         val raw = Prefs.CACHED_SELECTORS.read(prefs)
-        selectors = SelectorSanitizer.sanitize(raw.lineSequence())
+        selectors =
+            SelectorSanitizer
+                .sanitize(raw.lineSequence())
+                .ifEmpty { EmbeddedSelectors.load() }
         debugLogs = Prefs.DEBUG_LOGS.read(prefs)
         injectionEnabled = Prefs.INJECTION_ENABLED.read(prefs)
         webviewDebugging = Prefs.WEBVIEW_DEBUGGING.read(prefs)
         forceDarkMode = Prefs.readForceDarkMode(prefs)
         priceChartKeepa = Prefs.readPriceChart(prefs, Prefs.PRICE_CHART_KEEPA)
         priceChartCamel = Prefs.readPriceChart(prefs, Prefs.PRICE_CHART_CAMEL)
+        priceChartStore = PriceChartStore.fromPrefValue(Prefs.PRICE_CHART_STORE.read(prefs))
         disableVideoAutoplay = Prefs.DISABLE_VIDEO_AUTOPLAY.read(prefs)
         hideRufus = Prefs.HIDE_RUFUS.read(prefs)
     }.onFailure { Logger.log(Log.ERROR, "prefs refresh", it) }
