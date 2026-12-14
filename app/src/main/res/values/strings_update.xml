@@ -31,7 +31,7 @@
     <string name="update_install">Install</string>
     <string name="update_no_asset">No APK in this release</string>
     <string name="update_view_github">View on GitHub</string>
-    <string name="update_allow_title">Allow installs from AmznKiller</string>
+    <string name="update_allow_title">Allow installs from AmznSentinel</string>
     <string name="update_allow_body">Turn on Allow from this source and come back to install.</string>
     <string name="update_open_settings">Open settings</string>
     <string name="update_progress">%1$s of %2$s</string>
@@ -44,7 +44,7 @@
     <string name="update_release_signer">Signed with the release key</string>
     <string name="update_install_anyway">Install anyway</string>
     <string name="update_install_anyway_note">Installs only with signature verification off</string>
-    <string name="update_bad_package">The file isn\'t AmznKiller</string>
+    <string name="update_bad_package">The file isn\'t AmznSentinel</string>
     <string name="update_no_checksum">The release has no checksum to compare</string>
     <string name="update_download_again">Download again</string>
     <string name="update_waiting_installer">Installing. The app restarts when done</string>

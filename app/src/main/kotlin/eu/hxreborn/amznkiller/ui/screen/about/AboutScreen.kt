@@ -141,7 +141,7 @@ import kotlinx.coroutines.launch
 import kotlin.math.floor
 import kotlin.random.Random
 
-private const val REPO = "hxreborn/amznkiller"
+private const val REPO = "kherio/amznsentinel"
 private const val REPO_URL = "https://github.com/$REPO"
 private const val KOFI_URL = "https://ko-fi.com/hxreborn"
 private const val LICENSE = "GPL-3.0"
