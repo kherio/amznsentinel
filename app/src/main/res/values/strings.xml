@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">AmznKiller</string>
-    <string name="app_bar_title">AmznKiller</string>
+    <string name="app_name">AmznSentinel</string>
+    <string name="app_bar_title">AmznSentinel</string>
     <string name="app_desc">Hide ads and sponsored products in Amazon Shopping</string>
 
     <string name="target_title">Amazon Shopping</string>
@@ -28,10 +28,10 @@
     <string name="status_paused_title">Ad blocking is paused</string>
     <string name="status_paused_body">Amazon Shopping shows ads until you turn Remove ads back on</string>
     <string name="status_no_amazon_title">Amazon Shopping isn\'t installed</string>
-    <string name="status_no_amazon_body">Install it from the Play Store and AmznKiller will hide its ads</string>
+    <string name="status_no_amazon_body">Install it from the Play Store and AmznSentinel will hide its ads</string>
     <string name="status_no_amazon_action">Get Amazon Shopping</string>
-    <string name="status_inactive_title">AmznKiller isn\'t active</string>
-    <string name="status_inactive_body">Enable AmznKiller in LSPosed or Vector, then force stop Amazon Shopping</string>
+    <string name="status_inactive_title">AmznSentinel isn\'t active</string>
+    <string name="status_inactive_body">Enable AmznSentinel in LSPosed or Vector, then force stop Amazon Shopping</string>
 
     <string name="time_never">never</string>
     <string name="time_just_now">just now</string>
@@ -82,13 +82,13 @@
     <string name="settings_webview_debugging_summary">Connect DevTools to Amazon Shopping WebViews</string>
     <string name="settings_debug_logs_summary">Record detailed debug logs. Turn off when you\'re done debugging</string>
     <string name="settings_hide_launcher_icon">Hide launcher icon</string>
-    <string name="settings_hide_launcher_icon_summary">Hide AmznKiller from your launcher. Open it from the LSPosed manager</string>
+    <string name="settings_hide_launcher_icon_summary">Hide AmznSentinel from your launcher. Open it from the LSPosed manager</string>
 
     <string name="settings_filter_sources">Rule source</string>
     <string name="settings_filter_sources_summary">Choose where to download blocking rules</string>
     <string name="settings_filter_list_default">Use default</string>
     <string name="settings_background_sync">Update rules automatically</string>
-    <string name="settings_background_sync_summary">Check for rule updates when you open AmznKiller</string>
+    <string name="settings_background_sync_summary">Check for rule updates when you open AmznSentinel</string>
     <string name="settings_selector_url_dialog_title">Rule source URL</string>
     <string name="settings_selector_url_dialog_subtitle">Enter the URL of a blocking rule list</string>
     <string name="settings_selector_url_save">Save</string>
